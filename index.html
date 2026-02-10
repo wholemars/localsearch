@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Mail Search Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">LS</div>
+          <div>
+            <h1>Local Search Mail</h1>
+            <p>Static site, all indexing and search in your browser</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search 1,000,000 local messages"
+          />
+          <button id="search-clear" aria-label="Clear search">Clear</button>
+        </div>
+
+        <div class="controls">
+          <label for="doc-count">Corpus</label>
+          <select id="doc-count">
+            <option value="250000">250k</option>
+            <option value="1000000" selected>1M</option>
+            <option value="2000000">2M</option>
+          </select>
+          <button id="rebuild-btn">Rebuild Index</button>
+        </div>
+      </header>
+
+      <section class="status-row">
+        <div id="status-text" class="status-pill status-loading">Preparing local index...</div>
+        <div id="metrics" class="metrics"></div>
+      </section>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <button class="compose-btn" type="button">Compose</button>
+          <nav>
+            <button class="folder-btn is-active" data-folder="inbox">Inbox</button>
+            <button class="folder-btn" data-folder="starred">Starred</button>
+            <button class="folder-btn" data-folder="snoozed">Snoozed</button>
+            <button class="folder-btn" data-folder="sent">Sent</button>
+            <button class="folder-btn" data-folder="drafts">Drafts</button>
+            <button class="folder-btn" data-folder="archive">Archive</button>
+            <button class="folder-btn" data-folder="spam">Spam</button>
+            <button class="folder-btn" data-folder="trash">Trash</button>
+          </nav>
+
+          <section class="hint-card">
+            <h2>Try Queries</h2>
+            <div id="query-suggestions" class="suggestions"></div>
+          </section>
+        </aside>
+
+        <section class="results-panel">
+          <header class="panel-head">
+            <h2 id="results-title">Latest Mail</h2>
+            <p id="results-subtitle">Showing newest local messages</p>
+          </header>
+          <ul id="results-list" class="message-list"></ul>
+        </section>
+
+        <section class="detail-panel" id="detail-panel">
+          <div class="detail-empty" id="detail-empty">
+            <h3>Select a message</h3>
+            <p>Search the local index and open any result to preview its generated body.</p>
+          </div>
+          <article class="detail-content hidden" id="detail-content">
+            <header>
+              <h3 id="detail-subject"></h3>
+              <p id="detail-meta"></p>
+            </header>
+            <pre id="detail-body"></pre>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
